@@ -228,3 +228,8 @@ Append new entries at the bottom, with the date. See skill `log-work`.
 - A teammate's v48 (PDF only, push failed) is the base for the next version; apply Claude's v44-v46 changes on top.
 - Ivy W.: assembly instead of HR (user, 2026-11-28).
 - 2026-11-29: team page as 3 subteam columns of 4: Brandon leads design, Isaac leads programming (user).
+
+## 2026-12-01: after Macquarie
+- Results: tournament champion and Inspire 1st place at Macquarie (user); make the portfolio ready for nationals.
+- Blocker: still to be confirmed for nationals. Goals for nationals: qualify for Worlds, full 45-point auto,
+  Inspire again. Macquarie problem: intake motor pulleys started rounding out; fix is a set screw onto the D profile.

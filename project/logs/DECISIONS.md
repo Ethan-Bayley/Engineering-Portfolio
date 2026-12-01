@@ -651,3 +651,13 @@ Append new entries at the bottom, with the date. See skill `log-work`.
 - **Checks:** hand-in check 0 FAIL, 1 WARN; tests 50 pass. Export flags tight text on pages 7, 9, 11 and 14 (Isaac's
   v51-v59 layouts); on the render nothing is cut off. The AI endnote is still off (v57), so it needs adding back for hand-in.
 
+## 2026-12-01: v69 ready for nationals
+- **Numbering:** `portfolio_v68.pdf` (in commit 27bb5ca) is the v60 PDF renamed; this is v69 (built with --draft).
+- **Page 2:** tiles now Think (Wollongong 2-3-1, 7th of 10), Inspire 1st (Macquarie), Champions (Macquarie 4-2-0, 5th of
+  16, playoffs 3-0), all from ftc-events. Gantt adds an 'After Macquarie' row (30 Nov-4 Dec) and the nationals date. The
+  debrief adds Macquarie: intake motor pulleys rounding out -> set screw onto the D-profile shaft. The middle column
+  ('wearing round on the motor shafts') is my reading of 'rounding out'; the team should check it. 'Goals for
+  Macquarie' became 'Goals for nationals' (the user's three).
+- **Page 10:** blocker box 'still to come' and 'not on the robot yet' (user: still tbc). **Page 15:** risk row for a
+  slipping intake pulley; AI endnote back (A201 requires AI help to be credited in the submitted portfolio).
+

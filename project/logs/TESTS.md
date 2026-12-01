@@ -44,3 +44,9 @@ Append new entries at the bottom, with the date. See skill `log-work`.
 ## 2026-11-28: after Wollongong (user)
 - Shooter with 2 counter rollers: **3-4 in 4** shots in per run (was 1 in 4 with backspin). Tries not given.
 - Intake: **no jams in 20 pickups**.
+
+## 2026-12-01: Macquarie results (ftc-events AUMPQ2, read 2026-12-01)
+- Sydney North Macquarie Park Qualifier (Sunday), 29 Nov 2026: qualification 4-2-0, rank 5 of 16; picked first by
+  18359 Pymble Kids; playoffs 3-0 (125-63, 181-180, 136-85); awards: Inspire Award (1st) and Winning Alliance (1st
+  team selected); advancement report rank 1 (131 points, advanced). Source pages: /2026/AUMPQ2/rankings, /awards,
+  /advancementpoints and /2026/team/11143 on ftc-events.firstinspires.org.

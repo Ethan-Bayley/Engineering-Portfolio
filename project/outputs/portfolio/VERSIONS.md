@@ -66,3 +66,5 @@
 | portfolio_v58.pptx | 2026-11-29 | v58: swerve V1 friction and servo mode vs V2 absolute encoder; autonomous flowchart gap filled with a points tile; aim diagram goal on the top wall |
 | portfolio_v59.pptx | 2026-11-29 | v59: swerve V2 card (higher RPM, more modular, absolute encoder); GT2 belt shows through white counter rollers; aim diagram goal top centre, robot drives across; autonomous page tightened |
 | portfolio_v60.pptx | 2026-11-29 | v60: new robot drawings with the counter roller shooter (cover, pages 6 and 10, labelled); page 1 back to 3 subteam columns of 4 with Brandon leading design and Isaac leading programming |
+| portfolio_v68.pdf | 2026-11-29 | the v60 PDF under another name (same file, made 29 Nov 02:28); no v61-v67 exist in this repo |
+| portfolio_v69.pptx | 2026-12-01 | v69: Macquarie (Inspire 1st, tournament champions, 4-2-0, 5th of 16) in the page 2 tiles and debrief; intake pulley fix; goals for nationals; blocker 'still to come'; AI endnote back for hand-in |

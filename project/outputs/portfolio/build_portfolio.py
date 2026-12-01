@@ -97,8 +97,10 @@ def cover(doc):
     return p
 
 
-# The endnote was removed at the user's request (2026-11-29): this deck is a working draft the team edits by hand in
-# PowerPoint, not the submitted portfolio.
+# The endnote was removed for the working draft (2026-11-29) and put back for nationals (2026-12-01): rule A201 says
+# AI help must be credited in the submitted portfolio.
+ENDNOTE = ("Endnote: we drafted and laid out this portfolio with help from an AI assistant. All results, photos, CAD, "
+           "code and decisions are our own, and we checked every page.")
 SW, SH, OD, TU, TR, RB = (LW / k for k in ("swerve", "shooter", "odometry", "turret", "transition", "robot"))
 SS = A / "cad" / "screenshots"          # shaded or Onshape-exported views that are not recoloured line art
 PHOTOS = A / "photos" / "ready"                    # team photos, prepared with general/tools/photo_prep.py
@@ -420,7 +422,7 @@ def p02_season(doc):
     p = doc.page("Our season")
     import datetime as dt
     D = lambda m, d: dt.date(2026, m, d)                                        # noqa: E731
-    top, nums, deb, bottom = p.rows(p.area, 250, 50, 328, 106)
+    top, nums, deb, bottom = p.rows(p.area, 230, 50, 348, 106)
     gb = p.box(top, "Our season: what we planned and what happened")
     gantt(p, gb.content, D(9, 14), 14, [
         ("Design and CAD", (D(10, 12), D(10, 19)), (D(9, 18), D(10, 19))),
@@ -429,15 +431,16 @@ def p02_season(doc):
         ("Assembly", (D(10, 19), D(10, 26)), (D(10, 19), D(11, 2))),
         ("Wiring and fixes", (D(10, 26), D(11, 2)), None),
         ("Drive practice", (D(11, 2), D(11, 9)), None),
-        ("After Wollongong", None, (D(11, 14), D(11, 29)))],
+        ("After Wollongong", None, (D(11, 14), D(11, 29))),
+        ("After Macquarie", None, (D(11, 30), D(12, 4)))],
         [(D(9, 18), "First meeting", False, 1), (D(10, 10), "Refocus", False, 1),
          (D(11, 13), "Wollongong", False, -1), (D(11, 29), "Macquarie", False, -1), (D(12, 5), "Nationals", True, 1)],
         "Grey: the plan from our 10 October meeting. Yellow: what happened. Filled diamond: done; outline: still "
-        "to come. 2-8 November was not recorded, so those rows show the plan only. Worlds: 28 April-1 May, if we "
-        "qualify.")
-    stats(p, nums, [("2-3-1", "wins, losses and tie in 6 matches"), ("7th", "of 10 teams at Wollongong"),
-                    ("Think", "Award at our first event")])
-    d = p.box(deb, "Wollongong debrief (13 November)", accent=True)
+        "to come. 2-8 November was not recorded, so those rows show the plan only. Nationals: 5-6 December. "
+        "Worlds: 28 April-1 May, if we qualify.")
+    stats(p, nums, [("Think", "Award, Wollongong"), ("Inspire", "Award, 1st place, Macquarie"),
+                    ("Champions", "Macquarie, playoffs 3-0")])
+    d = p.box(deb, "Debriefs: Wollongong (2-3-1, 7th of 10) and Macquarie (4-2-0, 5th of 16)", accent=True)
     d.table(d.content, [["Problem", "Why it happened", "What we changed"],
                         ["No autonomous. We started every match with 0 auto points",
                          "We needed more time to tune the autonomous and to tune our localisation. The robot can only "
@@ -457,13 +460,16 @@ def p02_season(doc):
                          "and debug; every connector hot-glued"],
                         ["High friction. Mechanisms turned stiffly",
                          "Belts in the transition and the swerve pods were not running freely",
-                         "WD-40 and new belt sizes in the transition; silicone grease in the swerve pods"]],
+                         "WD-40 and new belt sizes in the transition; silicone grease in the swerve pods"],
+                        ["Macquarie: the intake motor pulleys started rounding out",
+                         "The pulleys were wearing round on the motor shafts",
+                         "A set screw onto the D-profile shaft, before nationals"]],
             col_weights=[1.0, 1.4, 1.4])
     l, r = p.cols(bottom, 1, 1)
-    g = p.box(l, "Goals for Macquarie")
-    g.text(g.content, ["- Qualify for nationals",
-                       "- Run our autonomous every match",
-                       "- Keep 3-4 in 4 shots in, with no brownouts"])
+    g = p.box(l, "Goals for nationals", accent=True)
+    g.text(g.content, ["- Qualify for **Worlds**",
+                       "- Run the full **45-point** autonomous",
+                       "- Contend for **Inspire** again"])
     s = p.box(r, "Our season goals")
     s.text(s.content, ["- Win nationals and qualify for Worlds",
                        "- Contend for the Design, Control and Innovate awards",
@@ -806,14 +812,14 @@ def p10_loader(doc):
                 "- It faces the same way as the shooter, so it sees the **goal** while we aim",
                 "- The **Kalman filter** corrects the odometry with it (page 13)",
                 "- **Front camera:** finds pollen for our autonomous"])
-    b = p.box(blk, "Blocker: on the robot at nationals")
+    b = p.box(blk, "Blocker: still to come")
     bl, br = p.cols(b.content, 2.9, 1)
     versions(p, bl, [("V1 folding", None, "", ["one polycarbonate sheet"], ["less stable"]),
                      ("V2 linear", SS / "blocker" / "blocker_linear_v2_from_v48.png",
                       "Line drawing of the linear slide blocker", ["more reliable", "retracts low"], ["more parts"])],
              weights=[1.0, 1.6])
     b.text(br, ["We first planned a **folding** blocker from a polycarbonate sheet.",
-                "Short on **time**, so it is not on the robot here. It will be at nationals."])
+                "Short on **time**, so it is not on the robot yet."])
     choices(p, ch, [["Flower mechanism", "Our own version of a Push Back match loader", "Side vertical intake wheels",
                      "Gravity lowers the pollen as fast as it falls, so roller speed never limits us. It is also "
                      "simpler: one stage instead of bevel gears driving a vertical roller, and easier for the driver "
@@ -1003,7 +1009,7 @@ def p14_auto(doc):
 
 def p15_tests(doc):
     p = doc.page("Lessons and risks")
-    top, bot = p.rows(p.area, 362, 322)
+    top, bot, foot = p.rows(p.area, 352, 308, 24)
     a = p.box(top, "Lessons and what we changed", accent=True)
     a.table(a.content, [["What we learned", "What we changed"],
                         ["A turret cost us months last season", "this season the drivetrain aims"],
@@ -1028,8 +1034,10 @@ def p15_tests(doc):
                         ["A swerve pod fails", "we can swap a pod in 3 minutes"],
                         ["Localisation drifts", "the camera and Kalman filter correct the odometry"],
                         ["The autonomous misses", "a short, tested route first; simulated before the robot"],
-                        ["Backspin comes back", "counter rollers geared to the flywheel"]],
+                        ["Backspin comes back", "counter rollers geared to the flywheel"],
+                        ["An intake pulley slips on its motor", "a set screw onto the D-profile shaft"]],
             col_weights=[1, 1.5])
+    write(p.slide, foot, [{"text": ENDNOTE, "size": 10, "colour": MUTED, "after": 0}], sizes=p.sizes)
 
 
 PAGES = [p01_team, p02_season, p03_outreach, p04_process, p05_strategy, p06_robot, p07_swerve, p08_intake,
