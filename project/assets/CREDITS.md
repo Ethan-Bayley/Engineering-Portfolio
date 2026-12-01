@@ -15,3 +15,4 @@ Every picture, figure or quote that is not our own: what, where it is used, sour
 | `auto/auto_path_team_x4.png` | page 14 | the team's path picture enlarged 4 times (LANCZOS) so it prints smoothly, 2026-11-28 | 11143 Barker Yellowbacks | own work |
 | `cad/screenshots/shooter/shooter_counter_rollers*.png` | page 9 | the counter roller shooter from Onshape, sent by the user 2026-11-28 (highlight recoloured from orange to the page yellow) | 11143 Barker Yellowbacks | own work |
 | `cad/screenshots/robot/robot_flower_mechanism_from_v48.png`, `cad/screenshots/blocker/blocker_linear_v2_from_v48.png` | page 10 | rendered at 500 dpi from the teammate's v48 PDF (originals not in the repo) | 11143 Barker Yellowbacks | own work |
+| `cad/screenshots/robot/robot_*_v2.png` | cover, pages 6 and 10 | robot drawings with the counter roller shooter, sent by the user 2026-11-29 | 11143 Barker Yellowbacks | own work |

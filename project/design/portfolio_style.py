@@ -257,11 +257,15 @@ def stripes(slide, x, y, h, n=4, w=None, gap=None, slant=None):
     return x + n * (w + gap) + slant
 
 
+SOFT = _L.get("soft", "E6E6E6")               # light grey: secondary labels and flowchart boxes (user, 2026-11-29)
+
+
 def pill(slide, r, text, size=SMALL, filled=True, sizes=None):
-    """A rounded label: yellow with dark caps text, or a yellow outline with yellow text."""
-    s = _shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, r, FILL if filled else None, None if filled else STROKE, 1.2)
+    """A rounded label: yellow with dark caps text, or (filled=False) soft grey with dark text. The user found the
+    white outlined pills looked bad (2026-11-29)."""
+    s = _shape(slide, MSO_SHAPE.ROUNDED_RECTANGLE, r, FILL if filled else SOFT, None, 0)
     s.adjustments[0] = 0.5
-    write(slide, r, [{"text": text.upper(), "size": size, "bold": True, "colour": FILL_TEXT if filled else KEY,
+    write(slide, r, [{"text": text.upper(), "size": size, "bold": True, "colour": FILL_TEXT,
                       "align": PP_ALIGN.CENTER, "after": 0}], anchor=MSO_ANCHOR.MIDDLE, sizes=sizes)
     return r
 
@@ -411,6 +415,12 @@ class Box:
         ag = arrow_gap or 2.2 * G
         n = len(items)
         cw = (r.w - ag * (n - 1)) / n
+
+        def paras_of(pros, cons):
+            return [{"text": "+ " + p, "colour": PRO, "after": 2} for p in pros] + \
+                   [{"text": "− " + x, "colour": CON, "after": 2} for x in cons]
+        # pros and cons start at the same height on every card (user, 2026-11-29: keep the writing aligned)
+        th_all = max(text_height(paras_of(it[3], it[4]), SMALL, cw - 1.2 * G) for it in items)
         for i, (name, pic, alt, pros, cons) in enumerate(items):
             c = Rect(r.x + i * (cw + ag), r.y, cw, r.h)
             last = i == n - 1
@@ -420,16 +430,15 @@ class Box:
             pw = min(inner.w, pill_width(name))
             pill(self.page.slide, Rect(inner.x + (inner.w - pw) / 2, inner.y, pw, ph), name, filled=last,
                  sizes=self.page.sizes)
-            paras = [{"text": "+ " + p, "colour": PRO, "after": 2} for p in pros] + \
-                    [{"text": "− " + x, "colour": CON, "after": 2} for x in cons]
-            th = text_height(paras, SMALL, inner.w)
+            paras = paras_of(pros, cons)
+            th = th_all
             top = inner.y + ph + 0.5 * G
+            pic_h = inner.b - top - th - 0.4 * G
             if pic:
-                pic_h = inner.b - top - th - 0.4 * G
                 if pic_h < 3 * G:
-                    self.page.problems.append(f"iteration {name!r}: no room for the picture")
+                    self.page.problems.append(f"iteration {name!r}: no room for the picture ({pic_h:.0f} pt, text {th:.0f}, card {inner.h:.0f})")
                 _picture(self.page.slide, pic, Rect(inner.x, top, inner.w, max(pic_h, 1)), alt)
-                top += pic_h + 0.4 * G
+            top = inner.b - th
             self.write(Rect(inner.x, top, inner.w, th), paras, SMALL)
             if inner.y + ph + 0.5 * G + th > inner.b + 1:
                 self.page.problems.append(f"iteration {name!r}: text does not fit")

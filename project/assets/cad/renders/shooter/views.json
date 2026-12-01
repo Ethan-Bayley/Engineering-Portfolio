@@ -1,0 +1,182 @@
+{
+ "shooter_hero": {
+  "az": 135,
+  "el": 25,
+  "px": 2400,
+  "hide": [
+   "Socket Head",
+   "Button Head",
+   "=Part 64",
+   "=Part 1",
+   "=Part 67",
+   "=Part 63",
+   "1906 Series|z<0",
+   "12x8x3.5 Flanged Bearing|z<-5"
+  ],
+  "highlight": {
+   "rollers": [
+    "=Part 93",
+    "60T",
+    "GT2 2GT 28T pulley|y>-140",
+    "=Part 81"
+   ],
+   "flywheel": [
+    "2.5 Inch Fairlane",
+    "FlyWheel Small",
+    "Part 88|x<100"
+   ]
+  },
+  "tags": {
+   "hood": [
+    "Hood"
+   ],
+   "gears": [
+    "Gear 32T",
+    "Gear 17T"
+   ],
+   "plates": [
+    "side shooter main plate",
+    "Right side main plate"
+   ],
+   "base": [
+    "=Part 60"
+   ],
+   "guides": [
+    "ball guide"
+   ],
+   "servo": [
+    "Max Servo"
+   ],
+   "encoder": [
+    "Melonbotics"
+   ],
+   "motors": [
+    "6000rpm Motor"
+   ],
+   "belt": [
+    "133T"
+   ]
+  }
+ },
+ "shooter_roller_drive": {
+  "az": 90,
+  "el": 8,
+  "px": 1600,
+  "hide": [
+   "Socket Head",
+   "Button Head",
+   "=Part 64",
+   "=Part 1",
+   "=Part 67",
+   "=Part 63",
+   "1906 Series|z<0",
+   "12x8x3.5 Flanged Bearing|z<-5"
+  ],
+  "highlight": {
+   "roller_drive": [
+    "82T",
+    "Gear 32T",
+    "Gear 17T",
+    "=Part 77"
+   ]
+  },
+  "tags": {
+   "belt": [
+    "82T"
+   ],
+   "g32": [
+    "Gear 32T",
+    "Gear 17T"
+   ],
+   "rollers": [
+    "=Part 93"
+   ]
+  },
+  "xray": {
+   "gt2": [
+    "60T"
+   ]
+  }
+ },
+ "shooter_hood_drive": {
+  "az": 90,
+  "el": 8,
+  "px": 1600,
+  "hide": [
+   "Socket Head",
+   "Button Head",
+   "=Part 64",
+   "=Part 1",
+   "=Part 67",
+   "=Part 63",
+   "1906 Series|z<0",
+   "12x8x3.5 Flanged Bearing|z<-5"
+  ],
+  "highlight": {
+   "hood_drive": [
+    "Hood",
+    "Spur 1M 35T",
+    "Spur 1M 15T",
+    "Outside Gear",
+    "Max Servo"
+   ]
+  },
+  "tags": {
+   "hood": [
+    "Hood"
+   ],
+   "g35": [
+    "Spur 1M 35T"
+   ],
+   "g15": [
+    "Outside Gear"
+   ],
+   "servo": [
+    "Max Servo"
+   ]
+  }
+ },
+ "shooter_flywheel_drive": {
+  "az": 315,
+  "el": 35,
+  "px": 1600,
+  "hide": [
+   "Socket Head",
+   "Button Head",
+   "=Part 64",
+   "=Part 1",
+   "=Part 67",
+   "=Part 63",
+   "1906 Series|z<0",
+   "12x8x3.5 Flanged Bearing|z<-5"
+  ],
+  "highlight": {
+   "fly_drive": [
+    "6000rpm Motor",
+    "68T",
+    "GT2 2GT 28T pulley|y<-140",
+    "Motor To flywheel pulley",
+    "133T",
+    "Pulley Flywheel"
+   ]
+  },
+  "tags": {
+   "motors": [
+    "6000rpm Motor"
+   ],
+   "belt": [
+    "133T"
+   ],
+   "small": [
+    "68T",
+    "GT2 2GT 28T pulley|y<-140"
+   ],
+   "encoder": [
+    "Melonbotics"
+   ],
+   "fpulley": [
+    "Pulley Flywheel"
+   ]
+  }
+ }
+}

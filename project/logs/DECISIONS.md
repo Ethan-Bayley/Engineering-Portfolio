@@ -554,3 +554,100 @@ Append new entries at the bottom, with the date. See skill `log-work`.
 ## 44. Portfolio v50: Ivy W. assembly (2026-11-28)
 - Page 1: Ivy W. is Programming, assembly (was HR). The page now lists 8 members with assembly, matching "eight of us
   assembled" in How we split the work. Hand-in check 0 FAIL, 1 WARN.
+
+## 2026-11-29: v51 (Isaac H.'s session)
+- **Page 1:** "Team leads" band at the top. Isaac H.: lead design, programming, manufacturing, electrical (in that order,
+  user's choice); Brandon L.: lead design, electrical, assembly. Each lead role is its own filled pill with "4 LEAD ROLES" /
+  "3 LEAD ROLES", so it is obvious they hold several leads. Everyone else stays in the subteam grid with one main role.
+- **Page 9:** rebuilt like the Greybacks champs portfolio: one large V4 drawing with callouts (counter rollers, gears,
+  flywheel, side plates, base plate), flywheel and hood drive side views, backspin sketch and fix. The "Choices we
+  compared" table was cut for room (turret vs fixed is in the V1-V4 row; hood range is a callout).
+- **Page 11:** parts table cut to 2 columns; swerve maths in 5 steps and flywheel control (ramp, feedforward + PI,
+  recovery boost) taken from Pinkbacks branch `Isaac` (SwerveDrivetrain.command, SwerveSteeringController, Shooter.update).
+  Real AdvantageScope graph from `PinkbacksLogs/run.rlog` (28 Nov, real robot, 1600 rpm bursts), screenshot by the user.
+  Odometry pod drawing removed for room.
+- **Page 12:** "We log everything, then replay it" with the user's AdvantageScope 3D screenshot (a simulated run, 785 fields).
+- **Page 13:** kept the team's 0.4 s look-ahead and lookup table (user, 2026-11-29), with the aiming and interpolation
+  maths. **Known mismatch:** branch `Isaac` aims with `RearAim` (0.07 s release delay + `Ballistics.solve`) and shoots a
+  fixed back-wall preset (1650 rpm, 48 degrees); the interpolation map exists but is not used. No table values are shown.
+- Equations are pictures from `project/src/control_equations.py` (matplotlib, Computer Modern), so no font fallback.
+- Not done: pytest is not installed in this WSL Python, so the tests were not run.
+
+## 2026-11-29: v52-v53 (Isaac H.'s session)
+- **v52:** one-sentence "What it needs to do" boxes removed from pages 7-10 (user: "one sentence, doesn't mean much");
+  leads band slimmed so Isaac's and Brandon's photos match everyone else's (user: "massive hierarchy").
+- **v53, page 9:** every drawing rendered from the user's STEP (`Downloads/Proper Turret Assembly.step`, 29 Nov) with
+  `project/src/step_parts.py` + `step_render.py` (OCP + numba software z-buffer; no OpenGL on this PC). Renders and
+  views in `project/assets/cad/renders/shooter/`. The turntable under the base plate (Part 1/63/64/67, servo hub,
+  bearing) is hidden: page 9 says the robot uses the fixed V4. Callout arrows point at parts found by CAD name.
+  Facts read from the CAD: 2 x 6000 rpm motors with GT2 belts to one shaft, 133T HTD belt to the flywheel, encoder on
+  that shaft; 82T HTD belt from the flywheel shaft to 32T and 17T gears driving the 27 mm rollers (60T GT2 belt links
+  them); Axon MAX servo, 35T to 15T gears onto the hood's curved rack. Belt length fits 25T:20T pulleys, and
+  25/20 x 32/17 = 2.35, which matches the 63.5/27 surface-speed ratio on the page.
+  Bottom row (backspin sketch, Wollongong fix story) cut: its numbers are now in the iteration cards and callouts.
+- **v53, text:** iteration pros/cons reworded and start at one height on every card (portfolio_style.iterations);
+  choices tables on pages 7, 8, 10, 12 and 13 rewritten in full sentences (no new facts except the wording);
+  lead role tags one width in a 2-column grid (user: "make sure the writing is aligned").
+
+## 2026-11-29: v54-v55 (Isaac H.'s session, user's review)
+- **Page 1:** leads band built on the subteam grid: name card = a subteam column; lead pills fill the other two columns.
+- **Page 2:** Gantt chart back ("check the git history": the old one was the 10 October planned-vs-happened table,
+  v10-v35). Grey = 10 Oct plan, yellow = what happened (NEXT_STEPS.md), diamonds = meetings and events. 2-8 Nov
+  was never recorded, so those rows show the plan only. "After Wollongong" 14-29 Nov from the debrief changes.
+- **Page 4:** Isaac H. also competed in VEX Push Back (user): five of us (also page 10).
+- **Page 7:** choices first (now 3 rows: drivetrain, pod angle sensor, tracking; reasons from PREFERENCES and the
+  champs notebook's V1 issues); tests table removed (its two results moved into the pod bullets). Versions V1-V3
+  with no years or names (user: "2022 is wrong"): V1 photo and V2 render taken from the 2025-2026 champs notebook
+  (page 5), V3 our pod drawing. Assets in project/assets/photos/swerve/.
+- **Page 8 and 13:** test tables became big result tiles (`tested()`).
+- **Page 9:** the GT2 belt and pulleys joining the counter rollers are highlighted (hero and roller drive; roller
+  drive is now a top view with the right side plate hidden); simpler hood labels.
+- **Page 10:** gate box removed and PhotonVision removed (user); space filled with a "Cameras" panel (front and rear
+  camera drawing); blocker reasons moved into the choices table.
+- **Page 11:** swerve control as a 6-step flowchart (Greybacks style), only 3 equations kept; PhotonVision removed.
+- **All pages:** outlined white pills are now soft grey (user: "white circles look bad").
+- **v56 (user):** Brandon L. listed before Isaac H. in team leads. Swerve versions cut to V1 (first swerve, champs
+  photo) and V2 (this season's pod); V2 champs render no longer used. Version cards (`versions()`) put the picture
+  large on the left and pros/cons on the right, for swerve and the blocker. Page 9 roller drive back to the side-on
+  view (az 90, el 8) with the rollers hidden; the GT2 belt, its pulleys and the drive gears are yellow.
+- **v57 (user):** page 14 "Each step" table replaced by a 7-step route flowchart (preload tip, 2 match loads from the
+  flower, second tip, park). The user asked to say the whole route runs; it does not yet (team: tip and park, 25
+  points), so steps 1 and 7 are marked as running now and the rest as next. Page 13 aim diagram redrawn
+  (`project/src/auto_aim_diagram.py`: field tiles, target goal, aim angle). Page 12 AdvantageScope picture larger.
+  Endnote removed (user: this deck is a working draft edited by hand in PowerPoint, not the submitted portfolio;
+  their FTC manual copy is out of date). If it is ever submitted, check the current manual's AI-credit rule.
+- **v58 (user):** swerve V1: a lot of friction, steered in servo mode (pods drifted); V2: absolute encoder on every
+  pod, not servo mode (also in the choices table). Autonomous flowchart's empty slot holds a points tile (25 now,
+  45 full route). Aim diagram goal moved to the top wall, right of the middle. Silicone grease bullet cut from
+  page 7 (it is on page 15).
+- **v59 (user, 2026-11-29):** swerve V2 card: higher wheel RPM than V1, more modular, absolute encoder (dropped
+  "custom machined", both versions were, and "swap a pod in 3 minutes" from the card). Counter-roller "how it is
+  driven" view: rollers shown white, the GT2 belt drawn yellow on top of everything so it shows through (new `xray`
+  option in `project/src/step_render.py`). Aim diagram: goal in the centre of the top wall, robot drives straight
+  across at the same distance, only the aim heading changes. Autonomous page: route picture bigger (right edge
+  cropped, `auto_path_team_x4_crop.png`), the three text boxes stacked beside it, no bottom row.
+
+## 2026-11-29: Isaac H.'s v51-v59 brought into this repo from a zip
+- **Why:** Isaac H. could not push, so he sent the whole folder as `Engineering-Portfolio.zip` (no `.git` inside). The
+  user asked for it to become the repo.
+- **Compared file by file with main at 49a7d33 (v50, already pushed):** the zip holds everything in v50 plus Isaac's
+  work. 50 new files (v51-v59 decks and PDFs, shooter renders from the STEP, equation images, swerve photos, AdvantageScope
+  screenshots, `control_equations.py`, `step_parts.py`, `step_render.py`) and 6 changed files (`build_portfolio.py`,
+  `portfolio_style.py`, `auto_aim_diagram.py`, `auto_aim_vector.png`, `DECISIONS.md`, `VERSIONS.md`) were copied in.
+  34 files differed only in line endings and were left as they are; a stray empty file `outputs/portfolio/--loose` (from
+  a mistyped build command) was not copied. Nothing in this repo was missing from the zip except gitignored renders.
+- **Checks:** tests 50 pass; the build script rebuilds without errors; v59 hand-in check 0 FAIL, 1 WARN.
+- **Note for submission:** v57 removed the AI endnote ("working draft, not the submission"). Rule A201 needs AI help
+  credited, so it must be back on the copy that is handed in.
+
+## 2026-11-29: v60 new robot drawings and the team page
+- **New drawings from the user** (robot with the counter roller shooter): iso, side, section and iso with the flower
+  mechanism out, saved in `assets/cad/screenshots/robot/robot_*_v2.png` (white made transparent, cropped). Used on the
+  cover (iso and side), page 6 (iso labelled shooter, swerve pod, intake, transition, flower mechanism; section labelled
+  in, up, shooter) and page 10 (flower mechanism and shooter). The old robot line art stays in the repo, unused.
+- **Page 1:** the team leads band is gone; back to three subteam columns of four with the lead on top (user): Brandon L.
+  lead design (electrical, assembly), Isaac H. lead programming (design, manufacturing, electrical), Will Q. lead
+  strategy. Their extra lead roles from v51 are now their second line.
+- **Checks:** hand-in check 0 FAIL, 1 WARN; tests 50 pass. Export flags tight text on pages 7, 9, 11 and 14 (Isaac's
+  v51-v59 layouts); on the render nothing is cut off. The AI endnote is still off (v57), so it needs adding back for hand-in.
+
